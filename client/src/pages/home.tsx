@@ -1,18 +1,12 @@
 import { useState, useEffect } from "react";
 import { TrussViewer3D } from "@/components/TrussViewer3D";
 import { InfoPanel } from "@/components/InfoPanel";
-import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { 
-  Triangle, 
   PanelRightClose, 
   PanelRightOpen, 
   FileText,
-  ExternalLink,
-  Menu,
 } from "lucide-react";
 
 export default function Home() {
@@ -41,64 +35,34 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-background" data-testid="container-home">
-      <header className="flex items-center justify-between h-14 px-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-md bg-primary/10 flex items-center justify-center">
-              <Triangle className="h-4 w-4 text-primary" />
-            </div>
-            <div className="hidden sm:block">
-              <h1 className="text-sm font-semibold leading-none">Cross-Braced Truss</h1>
-              <p className="text-xs text-muted-foreground mt-0.5">3D CAD Analysis</p>
-            </div>
-          </div>
-        </div>
-
+    <div className="flex flex-col h-full bg-background" data-testid="container-home">
+      <div className="flex items-center justify-between h-10 px-4 border-b bg-muted/30">
         <div className="flex items-center gap-2">
-          {!isMobile && (
+          <FileText className="h-4 w-4 text-muted-foreground" />
+          <span className="text-sm font-medium">3D CAD Viewer</span>
+        </div>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="gap-2"
+          onClick={() => setIsPanelOpen(!isPanelOpen)}
+          data-testid="button-toggle-panel"
+        >
+          {isPanelOpen ? (
             <>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="gap-2"
-                onClick={() => setIsPanelOpen(!isPanelOpen)}
-                data-testid="button-toggle-panel"
-              >
-                {isPanelOpen ? (
-                  <>
-                    <PanelRightClose className="h-4 w-4" />
-                    <span className="hidden md:inline">Hide Panel</span>
-                  </>
-                ) : (
-                  <>
-                    <PanelRightOpen className="h-4 w-4" />
-                    <span className="hidden md:inline">Show Panel</span>
-                  </>
-                )}
-              </Button>
-              <Separator orientation="vertical" className="h-6" />
+              <PanelRightClose className="h-4 w-4" />
+              <span className="hidden md:inline">Hide Info</span>
+            </>
+          ) : (
+            <>
+              <PanelRightOpen className="h-4 w-4" />
+              <span className="hidden md:inline">Show Info</span>
             </>
           )}
-          
-          <ThemeToggle />
-          
-          {isMobile && (
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" data-testid="button-mobile-menu">
-                  <Menu className="h-4 w-4" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-full sm:w-[400px] p-0">
-                <InfoPanel />
-              </SheetContent>
-            </Sheet>
-          )}
-        </div>
-      </header>
+        </Button>
+      </div>
 
-      <main className="flex-1 flex overflow-hidden">
+      <main className="flex-1 flex overflow-hidden relative">
         <div
           className={`flex-1 transition-all duration-300 ease-in-out ${
             isPanelOpen && !isMobile ? "lg:mr-[380px]" : ""
@@ -109,26 +73,36 @@ export default function Home() {
           </div>
         </div>
 
-        {!isMobile && isPanelOpen && (
+        {isPanelOpen && (
           <aside
-            className="fixed right-0 top-14 bottom-0 w-[380px] border-l bg-background overflow-hidden"
+            className={`${
+              isMobile 
+                ? "absolute inset-0 z-20 bg-background" 
+                : "fixed right-0 top-[calc(3rem+2.5rem)] bottom-0 w-[380px]"
+            } border-l bg-background overflow-hidden`}
             data-testid="panel-info"
           >
+            {isMobile && (
+              <div className="flex items-center justify-between p-4 border-b">
+                <span className="font-medium">Truss Information</span>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setIsPanelOpen(false)}
+                  data-testid="button-close-panel"
+                >
+                  <PanelRightClose className="h-4 w-4" />
+                </Button>
+              </div>
+            )}
             <InfoPanel />
           </aside>
         )}
       </main>
 
-      <footer className="h-10 px-4 border-t bg-background/95 backdrop-blur flex items-center justify-between text-xs text-muted-foreground">
-        <div className="flex items-center gap-4">
-          <span className="font-mono">AutoCAD 2026 Model</span>
-          <Separator orientation="vertical" className="h-4" />
-          <span>Engineering Mechanics Project</span>
-        </div>
-        <div className="flex items-center gap-2">
-          <FileText className="h-3 w-3" />
-          <span>Cross-Braced (X-Braced) Truss</span>
-        </div>
+      <footer className="h-8 px-4 border-t bg-muted/30 flex items-center justify-between text-xs text-muted-foreground shrink-0">
+        <span className="font-mono">AutoCAD 2026 Model</span>
+        <span>X-Braced Truss | 8 Panels</span>
       </footer>
     </div>
   );
