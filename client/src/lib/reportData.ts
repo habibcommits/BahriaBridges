@@ -22,10 +22,10 @@ export const reportSections: ReportSection[] = [
     content: [
       { type: "heading", text: "Cross-Braced (X-Braced) Truss" },
       { type: "subheading", text: "Structural Analysis & Engineering Overview" },
-      { type: "paragraph", text: "Prepared By: Your Name" },
+      { type: "paragraph", text: "Prepared By: Habib Hassan, Rabail Shakeel" },
       { type: "paragraph", text: "Course: Engineering Mechanics" },
-      { type: "paragraph", text: "Instructor: Name" },
-      { type: "paragraph", text: "Institution: Name" },
+      { type: "paragraph", text: "Instructor: Umair Shahid" },
+      { type: "paragraph", text: "Institution: Bahria University H11 Campus" },
       { type: "subheading", text: "Abstract" },
       { type: "paragraph", text: "This report provides a complete classification, structural explanation, and engineering analysis of the Cross-Braced (X-Braced) Truss used in the submitted CAD model. It explains how the truss works, how forces are carried, why it is not a Warren truss, and why this system is widely used in real engineering." },
     ],
