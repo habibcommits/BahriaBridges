@@ -49,7 +49,7 @@ export const reportSections: ReportSection[] = [
         "Walkways and platforms",
       ]},
       { type: "paragraph", text: "The goal of any truss system is to distribute loads efficiently so that bending moments are reduced and forces turn into axial tension or compression." },
-      { type: "callout", text: "Your truss design clearly belongs to the family of cross-braced trusses, which provide exceptional rigidity compared to basic triangular trusses.", variant: "info" },
+      { type: "callout", text: "This design clearly belongs to the family of cross-braced trusses, which provide exceptional rigidity compared to basic triangular trusses.", variant: "info" },
     ],
   },
   {
@@ -59,7 +59,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "CAD Identification",
     content: [
       { type: "heading", text: "Identifying the Truss From the CAD" },
-      { type: "paragraph", text: "Based on visual inspection, your truss contains the following key features:" },
+      { type: "paragraph", text: "Based on visual inspection, this truss contains the following key features:" },
       { type: "subheading", text: "Parallel Top and Bottom Chords" },
       { type: "paragraph", text: "The top and bottom beams run parallel to each other, forming the primary load-bearing boundaries." },
       { type: "subheading", text: "Vertical Members" },
