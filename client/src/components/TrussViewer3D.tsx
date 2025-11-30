@@ -79,8 +79,8 @@ function TrussBridge({ wireframe }: { wireframe: boolean }) {
     );
   };
 
-  const panelCount = 8;
-  const panelWidth = 1.2;
+  const panelCount = 6;
+  const panelWidth = 1.4;
   const height = 1.5;
   const depth = 1.0;
   const totalLength = panelCount * panelWidth;
@@ -377,7 +377,7 @@ export function TrussViewer3D({ onScreenshot }: TrussViewerProps) {
 
       <div className="absolute bottom-4 right-4 z-10">
         <div className="bg-background/80 backdrop-blur-sm rounded-md px-2 py-1 border border-border/50 font-mono text-[10px] text-muted-foreground">
-          X-Braced Truss | 8 Panels
+          X-Braced Truss | 6 Panels | 7 Joints
         </div>
       </div>
     </div>
