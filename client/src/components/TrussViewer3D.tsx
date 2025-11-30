@@ -1,6 +1,6 @@
 import { useRef, useState, Suspense } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Grid, Environment, PerspectiveCamera } from "@react-three/drei";
+import { OrbitControls, Grid, Environment, PerspectiveCamera, Text } from "@react-three/drei";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
@@ -12,6 +12,7 @@ import {
   Maximize2,
   Minimize2,
   Move3D,
+  Ruler,
 } from "lucide-react";
 import * as THREE from "three";
 
@@ -19,7 +20,34 @@ interface TrussViewerProps {
   onScreenshot?: () => void;
 }
 
-function TrussBridge({ wireframe }: { wireframe: boolean }) {
+function DimensionsDisplay() {
+  const panelWidth = 1.2;
+  const height = 1.5;
+  const depth = 1.0;
+  const bottomJointCount = 9;
+  const topJointCount = 7;
+  const bottomTotalLength = (bottomJointCount - 1) * panelWidth;
+  const topTotalLength = (topJointCount - 1) * panelWidth;
+
+  return (
+    <>
+      <Text position={[0, height + 0.3, 0]} fontSize={0.15} color="#94a3b8" anchorX="center">
+        H: {height.toFixed(2)} m
+      </Text>
+      <Text position={[bottomTotalLength / 2 + 0.5, -0.3, 0]} fontSize={0.15} color="#94a3b8" anchorX="center">
+        L: {bottomTotalLength.toFixed(2)} m
+      </Text>
+      <Text position={[0, 0.75, depth / 2 + 0.4]} fontSize={0.15} color="#94a3b8" anchorX="center">
+        D: {depth.toFixed(2)} m
+      </Text>
+      <Text position={[-bottomTotalLength / 2 - 0.8, -0.5, 0]} fontSize={0.12} color="#64748b" anchorX="center">
+        Panel: {panelWidth.toFixed(2)} m
+      </Text>
+    </>
+  );
+}
+
+function TrussBridge({ wireframe, showDimensions }: { wireframe: boolean; showDimensions: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
   
   const beamMaterial = new THREE.MeshStandardMaterial({
