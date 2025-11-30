@@ -64,7 +64,7 @@ function App() {
               <footer className="border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shrink-0 py-3 px-4">
                 <div className="flex flex-col gap-2 text-xs text-muted-foreground">
                   <div data-testid="text-copyright">
-                    Cross-Braced (X-Braced) Truss — Structural Analysis Report / Engineering Mechanics Project I
+                    Cross-Braced (X-Braced) Truss — Structural Analysis Report
                   </div>
                   <div className="font-semibold text-foreground" data-testid="text-footer-brand">
                     BAHRIA BRIDGES / Cross-Braced (X-Braced) Truss EXPERTS
