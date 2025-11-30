@@ -10,6 +10,7 @@ import { Separator } from "@/components/ui/separator";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Report from "@/pages/report";
+import logoImage from "@assets/Untitled design_1764535041925.png";
 
 function Router() {
   return (
@@ -34,13 +35,26 @@ function App() {
           <div className="flex h-screen w-full">
             <AppSidebar />
             <SidebarInset className="flex flex-col flex-1 overflow-hidden">
-              <header className="flex items-center justify-between gap-2 h-12 px-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shrink-0">
-                <div className="flex items-center gap-2">
+              <header className="flex items-center justify-between gap-2 h-14 px-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shrink-0">
+                <div className="flex items-center gap-3">
                   <SidebarTrigger data-testid="button-sidebar-toggle" />
-                  <Separator orientation="vertical" className="h-5" />
-                  <span className="text-sm text-muted-foreground hidden sm:inline">
-                    Cross-Braced Truss Report
-                  </span>
+                  <Separator orientation="vertical" className="h-8" />
+                  <div className="flex items-center gap-2">
+                    <img 
+                      src={logoImage} 
+                      alt="Bahria Bridges Logo" 
+                      className="h-10 w-10 object-contain"
+                      data-testid="img-logo"
+                    />
+                    <div className="hidden sm:flex flex-col">
+                      <span className="text-base font-bold tracking-tight text-foreground" data-testid="text-brand-name">
+                        BAHRIA BRIDGES
+                      </span>
+                      <span className="text-xs text-muted-foreground" data-testid="text-brand-tagline">
+                        Cross-Braced (X-Braced) Truss EXPERTS
+                      </span>
+                    </div>
+                  </div>
                 </div>
                 <ThemeToggle />
               </header>
