@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Development files
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Git
+.git/
+.gitignore
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
+
+# Replit specific
+.replit
+.cache/
+.local/
+.upm/

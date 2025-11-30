@@ -1,6 +1,8 @@
 import { build as esbuild } from "esbuild";
 import { build as viteBuild } from "vite";
-import { rm, readFile } from "fs/promises";
+import { rm, readFile, cp, mkdir } from "fs/promises";
+import { existsSync } from "fs";
+import path from "path";
 
 // server deps to bundle to reduce openat(2) syscalls
 // which helps cold start times
@@ -37,6 +39,22 @@ async function buildAll() {
 
   console.log("building client...");
   await viteBuild();
+
+  console.log("copying attached assets...");
+  const attachedAssetsPath = path.resolve("attached_assets");
+  const distAssetsPath = path.resolve("dist/public/attached_assets");
+  
+  if (existsSync(attachedAssetsPath)) {
+    await mkdir(distAssetsPath, { recursive: true });
+    await cp(attachedAssetsPath, distAssetsPath, { 
+      recursive: true,
+      filter: (src) => {
+        const ext = path.extname(src).toLowerCase();
+        return ext !== '.dwg' && ext !== '.txt';
+      }
+    });
+    console.log("attached assets copied successfully (excluding .dwg and .txt files)");
+  }
 
   console.log("building server...");
   const pkg = JSON.parse(await readFile("package.json", "utf-8"));
