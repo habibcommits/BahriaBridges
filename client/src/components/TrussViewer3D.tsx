@@ -79,21 +79,28 @@ function TrussBridge({ wireframe }: { wireframe: boolean }) {
     );
   };
 
-  const panelCount = 6;
-  const panelWidth = 1.4;
+  const topJointCount = 7;
+  const bottomJointCount = 9;
+  const panelWidth = 1.2;
   const height = 1.5;
   const depth = 1.0;
-  const totalLength = panelCount * panelWidth;
+  
+  const bottomTotalLength = (bottomJointCount - 1) * panelWidth;
+  const topTotalLength = (topJointCount - 1) * panelWidth;
 
   const topChordLeft: [number, number, number][] = [];
   const topChordRight: [number, number, number][] = [];
   const bottomChordLeft: [number, number, number][] = [];
   const bottomChordRight: [number, number, number][] = [];
 
-  for (let i = 0; i <= panelCount; i++) {
-    const x = i * panelWidth - totalLength / 2;
+  for (let i = 0; i < topJointCount; i++) {
+    const x = i * panelWidth - topTotalLength / 2;
     topChordLeft.push([x, height, -depth / 2]);
     topChordRight.push([x, height, depth / 2]);
+  }
+
+  for (let i = 0; i < bottomJointCount; i++) {
+    const x = i * panelWidth - bottomTotalLength / 2;
     bottomChordLeft.push([x, 0, -depth / 2]);
     bottomChordRight.push([x, 0, depth / 2]);
   }
@@ -123,14 +130,19 @@ function TrussBridge({ wireframe }: { wireframe: boolean }) {
 
       {topChordLeft.map((tl, i) => (
         <group key={`vertical-left-${i}`}>
-          {createBeam(tl, bottomChordLeft[i], 0.08, beamMaterial)}
+          {createBeam(tl, bottomChordLeft[i + 1], 0.08, beamMaterial)}
         </group>
       ))}
       {topChordRight.map((tr, i) => (
         <group key={`vertical-right-${i}`}>
-          {createBeam(tr, bottomChordRight[i], 0.08, beamMaterial)}
+          {createBeam(tr, bottomChordRight[i + 1], 0.08, beamMaterial)}
         </group>
       ))}
+
+      {createBeam(bottomChordLeft[0], topChordLeft[0], 0.08, beamMaterial)}
+      {createBeam(bottomChordRight[0], topChordRight[0], 0.08, beamMaterial)}
+      {createBeam(bottomChordLeft[bottomJointCount - 1], topChordLeft[topJointCount - 1], 0.08, beamMaterial)}
+      {createBeam(bottomChordRight[bottomJointCount - 1], topChordRight[topJointCount - 1], 0.08, beamMaterial)}
 
       {topChordLeft.map((tl, i) => (
         <group key={`cross-top-${i}`}>
@@ -145,14 +157,14 @@ function TrussBridge({ wireframe }: { wireframe: boolean }) {
 
       {topChordLeft.slice(0, -1).map((_, i) => (
         <group key={`x-brace-left-${i}`}>
-          {createBeam(topChordLeft[i], bottomChordLeft[i + 1], 0.05, bracingMaterial)}
-          {createBeam(bottomChordLeft[i], topChordLeft[i + 1], 0.05, bracingMaterial)}
+          {createBeam(topChordLeft[i], bottomChordLeft[i + 2], 0.05, bracingMaterial)}
+          {createBeam(bottomChordLeft[i + 1], topChordLeft[i + 1], 0.05, bracingMaterial)}
         </group>
       ))}
       {topChordRight.slice(0, -1).map((_, i) => (
         <group key={`x-brace-right-${i}`}>
-          {createBeam(topChordRight[i], bottomChordRight[i + 1], 0.05, bracingMaterial)}
-          {createBeam(bottomChordRight[i], topChordRight[i + 1], 0.05, bracingMaterial)}
+          {createBeam(topChordRight[i], bottomChordRight[i + 2], 0.05, bracingMaterial)}
+          {createBeam(bottomChordRight[i + 1], topChordRight[i + 1], 0.05, bracingMaterial)}
         </group>
       ))}
 
@@ -377,7 +389,7 @@ export function TrussViewer3D({ onScreenshot }: TrussViewerProps) {
 
       <div className="absolute bottom-4 right-4 z-10">
         <div className="bg-background/80 backdrop-blur-sm rounded-md px-2 py-1 border border-border/50 font-mono text-[10px] text-muted-foreground">
-          X-Braced Truss | 6 Panels | 7 Joints
+          X-Braced Truss | Top: 7 Joints | Bottom: 9 Joints
         </div>
       </div>
     </div>

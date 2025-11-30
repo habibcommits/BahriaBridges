@@ -83,13 +83,14 @@ export function InfoPanel() {
           </CardHeader>
           <CardContent className="px-4 pb-4 pt-0">
             <div className="grid grid-cols-2 gap-x-4">
-              <SpecItem label="Panels" value="6" />
+              <SpecItem label="Top Panels" value="6" />
+              <SpecItem label="Bottom Panels" value="8" />
+              <SpecItem label="Top Joints" value="7" />
+              <SpecItem label="Bottom Joints" value="9" />
               <SpecItem label="Height" value="1.5" unit="m" />
-              <SpecItem label="Length" value="8.4" unit="m" />
+              <SpecItem label="Length" value="9.6" unit="m" />
               <SpecItem label="Width" value="1.0" unit="m" />
-              <SpecItem label="Members" value="56" />
-              <SpecItem label="Joints" value="28" />
-              <SpecItem label="Top Chord Joints" value="7" />
+              <SpecItem label="Total Joints" value="32" />
             </div>
           </CardContent>
         </Card>
