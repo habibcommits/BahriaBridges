@@ -2,7 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { Info, CheckCircle2, AlertTriangle, Calculator } from "lucide-react";
+import { Info, CheckCircle2, AlertTriangle, Calculator, Image } from "lucide-react";
 import type { ReportSection, ReportContent as ReportContentType } from "@/lib/reportData";
 
 interface ReportContentProps {
@@ -38,6 +38,24 @@ function ContentBlock({ content }: { content: ReportContentType }) {
             </li>
           ))}
         </ul>
+      );
+    case "visual":
+      return (
+        <div className="flex items-center justify-center gap-2 my-6 p-8 bg-muted/50 rounded-lg border border-muted-foreground/20" data-testid="visual-placeholder">
+          <Image className="h-5 w-5 text-muted-foreground" />
+          <p className="text-sm text-muted-foreground italic">{content.text}</p>
+        </div>
+      );
+    case "image":
+      return (
+        <div className="my-6" data-testid="image">
+          {content.src && (
+            <img src={content.src} alt={content.alt || ""} className="w-full rounded-lg" />
+          )}
+          {content.caption && (
+            <p className="text-sm text-muted-foreground italic mt-2 text-center">{content.caption}</p>
+          )}
+        </div>
       );
     case "callout":
       const variants = {

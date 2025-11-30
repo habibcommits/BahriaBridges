@@ -7,10 +7,13 @@ export interface ReportSection {
 }
 
 export interface ReportContent {
-  type: "heading" | "paragraph" | "list" | "subheading" | "callout" | "formula";
+  type: "heading" | "paragraph" | "list" | "subheading" | "callout" | "formula" | "image" | "visual";
   text?: string;
   items?: string[];
   variant?: "info" | "success" | "warning";
+  src?: string;
+  alt?: string;
+  caption?: string;
 }
 
 export const reportSections: ReportSection[] = [
@@ -22,6 +25,7 @@ export const reportSections: ReportSection[] = [
     content: [
       { type: "heading", text: "Cross-Braced (X-Braced) Truss" },
       { type: "subheading", text: "Structural Analysis & Engineering Overview" },
+      { type: "visual", text: "[3D Truss Model Visualization]" },
       { type: "paragraph", text: "Prepared By: Habib Hassan, Rabail Shakeel" },
       { type: "paragraph", text: "Course: Engineering Mechanics" },
       { type: "paragraph", text: "Instructor: Umair Shahid" },
@@ -37,6 +41,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Introduction",
     content: [
       { type: "heading", text: "Introduction to Truss Systems" },
+      { type: "visual", text: "[Basic Truss Concept Diagram: Triangle Formation]" },
       { type: "paragraph", text: "A truss is a structure composed of straight members connected at joints, typically arranged to form triangles because triangles are inherently stable shapes." },
       { type: "subheading", text: "Common Applications" },
       { type: "paragraph", text: "Trusses are widely used in:" },
@@ -59,6 +64,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "CAD Identification",
     content: [
       { type: "heading", text: "Identifying the Truss From the CAD" },
+      { type: "visual", text: "[Interactive 3D CAD Model with Annotations]" },
       { type: "paragraph", text: "Based on visual inspection, this truss contains the following key features:" },
       { type: "subheading", text: "Parallel Top and Bottom Chords" },
       { type: "paragraph", text: "The top and bottom beams run parallel to each other, forming the primary load-bearing boundaries." },
@@ -68,7 +74,7 @@ export const reportSections: ReportSection[] = [
       { type: "paragraph", text: "Inside every rectangular panel, two diagonal members meet to form an \"X\"." },
       { type: "subheading", text: "Symmetrical and Repeating Pattern" },
       { type: "paragraph", text: "The truss has a repeating series of panels, each identical in layout." },
-      { type: "callout", text: "These features together classify your structure as a Cross-Braced (X-Braced) Truss", variant: "success" },
+      { type: "callout", text: "These features together classify this structure as a Cross-Braced (X-Braced) Truss", variant: "success" },
     ],
   },
   {
@@ -78,6 +84,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Understanding",
     content: [
       { type: "heading", text: "Understanding the Cross-Braced Truss" },
+      { type: "visual", text: "[X-Brace Force Diagram: Tension & Compression Illustration]" },
       { type: "paragraph", text: "A Cross-Braced Truss is formed by:" },
       { type: "list", items: [
         "Vertical posts",
@@ -102,6 +109,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Pratt & Howe",
     content: [
       { type: "heading", text: "Relation to Pratt and Howe Trusses" },
+      { type: "visual", text: "[Comparison Diagram: Pratt vs Howe vs Cross-Braced Patterns]" },
       { type: "paragraph", text: "The Cross-Braced Truss is conceptually a combination of:" },
       { type: "subheading", text: "Pratt Truss" },
       { type: "list", items: [
@@ -114,7 +122,7 @@ export const reportSections: ReportSection[] = [
         "Typical where compression occurs in diagonals",
       ]},
       { type: "subheading", text: "Cross-Braced Truss = Both at the Same Time" },
-      { type: "paragraph", text: "Because your truss contains both diagonal orientations, it behaves like Pratt and Howe combined. This means:" },
+      { type: "paragraph", text: "Because this truss contains both diagonal orientations, it behaves like Pratt and Howe combined. This means:" },
       { type: "list", items: [
         "One diagonal is in tension",
         "The other is in compression",
@@ -130,7 +138,8 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Not Warren",
     content: [
       { type: "heading", text: "Why This Is NOT a Double Warren Truss" },
-      { type: "paragraph", text: "Your design resembles a Double Warren Truss at first glance, but there is a critical difference." },
+      { type: "visual", text: "[Side-by-Side Comparison: Warren vs Cross-Braced Truss]" },
+      { type: "paragraph", text: "This design resembles a Double Warren Truss at first glance, but there is a critical difference." },
       { type: "subheading", text: "Double Warren Features" },
       { type: "list", items: [
         "Overlapping triangles",
@@ -138,7 +147,7 @@ export const reportSections: ReportSection[] = [
         "Diagonals create a diamond pattern",
         "Force paths are symmetrical",
       ]},
-      { type: "subheading", text: "Your Truss" },
+      { type: "subheading", text: "This Truss" },
       { type: "list", items: [
         "Contains vertical members",
         "Contains X-bracing",
@@ -155,6 +164,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Structural Behavior",
     content: [
       { type: "heading", text: "Structural Behavior of Cross-Bracing" },
+      { type: "visual", text: "[Force Flow Diagram: Shear & Torsion Resistance Visualization]" },
       { type: "paragraph", text: "Cross-bracing changes the structural behavior significantly." },
       { type: "subheading", text: "Shear Resistance" },
       { type: "paragraph", text: "Rectangular frames deform into parallelograms under load. X-bracing prevents this, locking the shape." },
@@ -180,6 +190,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Advantages",
     content: [
       { type: "heading", text: "Advantages of Cross-Braced Trusses" },
+      { type: "visual", text: "[Benefits Infographic: Stiffness, Redundancy, Load Capacity]" },
       { type: "subheading", text: "1. Extremely High Stiffness" },
       { type: "paragraph", text: "Prevents lateral and torsional deformation." },
       { type: "subheading", text: "2. High Redundancy" },
@@ -201,6 +212,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Indeterminate",
     content: [
       { type: "heading", text: "Statically Indeterminate Behavior" },
+      { type: "visual", text: "[Structural Redundancy Diagram: Determinate vs Indeterminate]" },
       { type: "paragraph", text: "Cross-braced trusses often become statically indeterminate, meaning:" },
       { type: "list", items: [
         "There are more unknown forces than equations",
@@ -226,6 +238,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Analysis Methods",
     content: [
       { type: "heading", text: "Methods of Analysis" },
+      { type: "visual", text: "[Method Comparison Diagram: Joints vs Sections Analysis]" },
       { type: "paragraph", text: "There are two major engineering methods to analyze trusses like this:" },
       { type: "subheading", text: "1. Method of Joints" },
       { type: "list", items: [
@@ -241,7 +254,7 @@ export const reportSections: ReportSection[] = [
         "Uses ΣFx = 0, ΣFy = 0, and ΣM = 0",
         "Much faster for large trusses",
       ]},
-      { type: "callout", text: "In your case, Method of Sections is particularly efficient because the X-bracing adds many redundant members.", variant: "info" },
+      { type: "callout", text: "In this case, Method of Sections is particularly efficient because the X-bracing adds many redundant members.", variant: "info" },
     ],
   },
   {
@@ -251,6 +264,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Joint Analysis",
     content: [
       { type: "heading", text: "Sample Joint Analysis (Conceptual Explanation)" },
+      { type: "visual", text: "[Joint Force Diagram: Free Body Diagram with Vector Components]" },
       { type: "paragraph", text: "Consider the center joint where two X-braces meet." },
       { type: "subheading", text: "Step 1 — Identify Applied Load" },
       { type: "paragraph", text: "Assume a central vertical load P." },
@@ -270,21 +284,22 @@ export const reportSections: ReportSection[] = [
   {
     id: "application",
     pageNumber: 12,
-    title: "Application to Your Project Bridge",
+    title: "Application to This Project Bridge",
     shortTitle: "Application",
     content: [
-      { type: "heading", text: "Application to Your Project Bridge" },
-      { type: "paragraph", text: "Your truss design is ideal for a class bridge because:" },
+      { type: "heading", text: "Application to This Project Bridge" },
+      { type: "visual", text: "[Bridge Application Photo & Real-World Implementation]" },
+      { type: "paragraph", text: "This truss design is ideal for a class bridge because:" },
       { type: "subheading", text: "1. It Has High Stiffness" },
       { type: "paragraph", text: "Great resistance against bending and twisting." },
       { type: "subheading", text: "2. It Can Carry Larger Loads" },
       { type: "paragraph", text: "Cross-bracing redistributes forces efficiently." },
-      { type: "subheading", text: "3. It Works Well With Ice-Cream Sticks" },
-      { type: "paragraph", text: "Even though the material is weak, the geometry makes it strong." },
+      { type: "subheading", text: "3. It Works Well With Building Materials" },
+      { type: "paragraph", text: "Even though the material may be simple, the geometry makes it strong." },
       { type: "subheading", text: "4. Failure is Predictable and Slow" },
       { type: "paragraph", text: "Safe for load testing." },
       { type: "subheading", text: "5. Likely to Perform Better Than Simple Trusses" },
-      { type: "callout", text: "Like Warren or Pratt made from weak materials.", variant: "success" },
+      { type: "callout", text: "Like Warren or Pratt made from basic materials.", variant: "success" },
     ],
   },
   {
@@ -294,7 +309,8 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Conclusion",
     content: [
       { type: "heading", text: "Conclusion" },
-      { type: "paragraph", text: "The truss used in your CAD model is a Cross-Braced (X-Braced) Truss." },
+      { type: "visual", text: "[Summary Infographic: Key Features & Design Advantages]" },
+      { type: "paragraph", text: "The truss used in this CAD model is a Cross-Braced (X-Braced) Truss." },
       { type: "paragraph", text: "The structure combines:" },
       { type: "list", items: [
         "Pratt characteristics",
@@ -305,7 +321,7 @@ export const reportSections: ReportSection[] = [
         "Excellent shear and torsion resistance",
       ]},
       { type: "paragraph", text: "This makes it an extremely strong and stable design that is well-suited for classroom bridge competitions and real engineering applications." },
-      { type: "callout", text: "Your project demonstrates excellent structural choice and understanding of fundamental engineering principles.", variant: "success" },
+      { type: "callout", text: "This project demonstrates excellent structural choice and understanding of fundamental engineering principles.", variant: "success" },
     ],
   },
 ];
