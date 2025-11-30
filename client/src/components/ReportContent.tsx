@@ -50,7 +50,7 @@ function ContentBlock({ content }: { content: ReportContentType }) {
       return (
         <div className="my-6" data-testid="image">
           {content.src && (
-            <img src={content.src} alt={content.alt || ""} className="w-full rounded-lg" />
+            <img src={`/attached_assets/${content.src}`} alt={content.alt || ""} className="w-full rounded-lg" />
           )}
           {content.caption && (
             <p className="text-sm text-muted-foreground italic mt-2 text-center">{content.caption}</p>

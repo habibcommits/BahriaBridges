@@ -25,7 +25,7 @@ export const reportSections: ReportSection[] = [
     content: [
       { type: "heading", text: "Cross-Braced (X-Braced) Truss" },
       { type: "subheading", text: "Structural Analysis & Engineering Overview" },
-      { type: "visual", text: "[3D Truss Model Visualization]" },
+      { type: "image", src: "Screenshot 2025-11-30 052153_1764531644795.png", alt: "3D Truss Model", caption: "Cross-Braced X-Braced Truss 3D Model" },
       { type: "paragraph", text: "Prepared By: Habib Hassan, Rabail Shakeel" },
       { type: "paragraph", text: "Course: Engineering Mechanics" },
       { type: "paragraph", text: "Instructor: Umair Shahid" },
@@ -41,7 +41,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Introduction",
     content: [
       { type: "heading", text: "Introduction to Truss Systems" },
-      { type: "visual", text: "[Basic Truss Concept Diagram: Triangle Formation]" },
+      { type: "image", src: "Gemini_Generated_Image_kk28snkk28snkk28_1764531581498.png", alt: "Truss Concept Diagram", caption: "Basic Truss Concept: Triangle Formation" },
       { type: "paragraph", text: "A truss is a structure composed of straight members connected at joints, typically arranged to form triangles because triangles are inherently stable shapes." },
       { type: "subheading", text: "Common Applications" },
       { type: "paragraph", text: "Trusses are widely used in:" },
@@ -64,7 +64,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "CAD Identification",
     content: [
       { type: "heading", text: "Identifying the Truss From the CAD" },
-      { type: "visual", text: "[Interactive 3D CAD Model with Annotations]" },
+      { type: "image", src: "Screenshot 2025-11-30 160701_1764531644798.png", alt: "CAD Model Identification", caption: "Identifying Key Features from CAD Model" },
       { type: "paragraph", text: "Based on visual inspection, this truss contains the following key features:" },
       { type: "subheading", text: "Parallel Top and Bottom Chords" },
       { type: "paragraph", text: "The top and bottom beams run parallel to each other, forming the primary load-bearing boundaries." },
@@ -84,7 +84,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Understanding",
     content: [
       { type: "heading", text: "Understanding the Cross-Braced Truss" },
-      { type: "visual", text: "[X-Brace Force Diagram: Tension & Compression Illustration]" },
+      { type: "image", src: "Screenshot 2025-11-30 163829_1764531644800.png", alt: "X-Brace Force Diagram", caption: "X-Brace Forces: Tension & Compression" },
       { type: "paragraph", text: "A Cross-Braced Truss is formed by:" },
       { type: "list", items: [
         "Vertical posts",
@@ -109,7 +109,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Pratt & Howe",
     content: [
       { type: "heading", text: "Relation to Pratt and Howe Trusses" },
-      { type: "visual", text: "[Comparison Diagram: Pratt vs Howe vs Cross-Braced Patterns]" },
+      { type: "image", src: "Screenshot 2025-11-30 163837_1764531644801.png", alt: "Pratt Howe Comparison", caption: "Comparison: Pratt vs Howe vs Cross-Braced" },
       { type: "paragraph", text: "The Cross-Braced Truss is conceptually a combination of:" },
       { type: "subheading", text: "Pratt Truss" },
       { type: "list", items: [
@@ -138,7 +138,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Not Warren",
     content: [
       { type: "heading", text: "Why This Is NOT a Double Warren Truss" },
-      { type: "visual", text: "[Side-by-Side Comparison: Warren vs Cross-Braced Truss]" },
+      { type: "image", src: "Screenshot 2025-11-30 163945_1764531644802.png", alt: "Warren vs Cross-Braced Comparison", caption: "Distinguishing Warren from Cross-Braced Design" },
       { type: "paragraph", text: "This design resembles a Double Warren Truss at first glance, but there is a critical difference." },
       { type: "subheading", text: "Double Warren Features" },
       { type: "list", items: [
@@ -164,7 +164,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Structural Behavior",
     content: [
       { type: "heading", text: "Structural Behavior of Cross-Bracing" },
-      { type: "visual", text: "[Force Flow Diagram: Shear & Torsion Resistance Visualization]" },
+      { type: "image", src: "Screenshot 2025-11-30 170110_1764531644803.png", alt: "Structural Behavior Diagram", caption: "Force Flow: Shear & Torsion Resistance" },
       { type: "paragraph", text: "Cross-bracing changes the structural behavior significantly." },
       { type: "subheading", text: "Shear Resistance" },
       { type: "paragraph", text: "Rectangular frames deform into parallelograms under load. X-bracing prevents this, locking the shape." },
@@ -190,7 +190,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Advantages",
     content: [
       { type: "heading", text: "Advantages of Cross-Braced Trusses" },
-      { type: "visual", text: "[Benefits Infographic: Stiffness, Redundancy, Load Capacity]" },
+      { type: "image", src: "Gemini_Generated_Image_at4c4lat4c4lat4c_1764531599251.png", alt: "Benefits Infographic", caption: "Key Advantages: Stiffness, Redundancy, Load Capacity" },
       { type: "subheading", text: "1. Extremely High Stiffness" },
       { type: "paragraph", text: "Prevents lateral and torsional deformation." },
       { type: "subheading", text: "2. High Redundancy" },
@@ -212,7 +212,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Indeterminate",
     content: [
       { type: "heading", text: "Statically Indeterminate Behavior" },
-      { type: "visual", text: "[Structural Redundancy Diagram: Determinate vs Indeterminate]" },
+      { type: "image", src: "Screenshot 2025-11-30 194017_1764531644803.png", alt: "Redundancy Diagram", caption: "Determinate vs Indeterminate Structures" },
       { type: "paragraph", text: "Cross-braced trusses often become statically indeterminate, meaning:" },
       { type: "list", items: [
         "There are more unknown forces than equations",
@@ -238,7 +238,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Analysis Methods",
     content: [
       { type: "heading", text: "Methods of Analysis" },
-      { type: "visual", text: "[Method Comparison Diagram: Joints vs Sections Analysis]" },
+      { type: "image", src: "Screenshot 2025-11-30 194038_1764531644804.png", alt: "Analysis Methods Diagram", caption: "Method Comparison: Joints vs Sections" },
       { type: "paragraph", text: "There are two major engineering methods to analyze trusses like this:" },
       { type: "subheading", text: "1. Method of Joints" },
       { type: "list", items: [
@@ -264,7 +264,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Joint Analysis",
     content: [
       { type: "heading", text: "Sample Joint Analysis (Conceptual Explanation)" },
-      { type: "visual", text: "[Joint Force Diagram: Free Body Diagram with Vector Components]" },
+      { type: "image", src: "Screenshot 2025-11-30 194109_1764531644805.png", alt: "Joint Force Diagram", caption: "Free Body Diagram with Vector Components" },
       { type: "paragraph", text: "Consider the center joint where two X-braces meet." },
       { type: "subheading", text: "Step 1 — Identify Applied Load" },
       { type: "paragraph", text: "Assume a central vertical load P." },
@@ -288,7 +288,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Application",
     content: [
       { type: "heading", text: "Application to This Project Bridge" },
-      { type: "visual", text: "[Bridge Application Photo & Real-World Implementation]" },
+      { type: "image", src: "Screenshot 2025-11-30 233113_1764531644806.png", alt: "Bridge Application", caption: "Real-World Application & Implementation" },
       { type: "paragraph", text: "This truss design is ideal for a class bridge because:" },
       { type: "subheading", text: "1. It Has High Stiffness" },
       { type: "paragraph", text: "Great resistance against bending and twisting." },
@@ -309,7 +309,7 @@ export const reportSections: ReportSection[] = [
     shortTitle: "Conclusion",
     content: [
       { type: "heading", text: "Conclusion" },
-      { type: "visual", text: "[Summary Infographic: Key Features & Design Advantages]" },
+      { type: "image", src: "Screenshot 2025-11-30 233142_1764531644806.png", alt: "Summary Infographic", caption: "Key Features & Design Advantages Summary" },
       { type: "paragraph", text: "The truss used in this CAD model is a Cross-Braced (X-Braced) Truss." },
       { type: "paragraph", text: "The structure combines:" },
       { type: "list", items: [
